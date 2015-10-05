@@ -1,0 +1,44 @@
+digraph software_modules {
+node [shape=box]
+  app        -> simulation;
+  app        -> history;
+  app        -> store;
+  
+  simulation -> net_graph
+
+  net_graph  -> graph_node;
+  net_graph  -> graph_link;
+
+  graph_node -> terminals -> position;
+  graph_node -> properties;
+
+  graph_link -> position;
+  graph_link -> properties;
+
+  store      -> local;
+  store      -> web;
+
+  // ranking
+  ranksep=1;
+  { rank=same; simulation; history; store; }
+  { rank=same; graph_node; graph_link; }
+  { rank=same; position; }
+
+  // labels
+  //main [schape=record,label="file management|messaging|ui-event-handling"];
+  graph_node [label="Node"];
+  graph_link [label="Link"];
+  net_graph  [label="Graph"];
+  position   [label="Position"];
+  properties [label="Properties"];
+  terminals  [label="Terminals"];
+  simulation [label="Simulation"];
+  history    [label="History"];
+  app        [label="Application"];
+
+  store      [label="Store"];
+  //image_handler [shape=record,label="png"];
+  local      [label="Local"]
+  web        [label="Web"]
+
+}
