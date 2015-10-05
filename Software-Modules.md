@@ -44,4 +44,3 @@ simulation. This includes a representation of the graph, the related properties
 and the properties of the simulation itself.
 
 Simulations are not aware of 
-
