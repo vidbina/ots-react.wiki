@@ -44,3 +44,43 @@ simulation. This includes a representation of the graph, the related properties
 and the properties of the simulation itself.
 
 Simulations are not aware of 
+
+## Graph
+
+The graph handles all operations that pertain to the graph which involves:
+
+ - adding of nodes
+ - removal of nodes
+ - mutation of nodes
+ - creation of links
+ - removal of links
+
+<!--
+The Graph object will return an instance of the graph after every operation,
+which means that the Graph object will not attempt to mutate the graph.
+-->
+
+Graph adds a node
+ - returns graph with node in there
+   - request to remove a node
+     - returns graph with node removed
+
+### Node
+
+ - name: a string id
+ - position: Cartesian coordinates
+ - angle: UNCERTAIN
+
+### Link
+
+ - name: a string id
+ - from: a node id
+ - to: a node id
+ - elements: composition of the link (e.g.: lanes, separators, curbs, etc.)
+ - geometry: description of the geometric properties of the link (e.g.:
+ straight with a given length, arc with a given radius and angle, etc.)
+ - lane properties: description of properties (e.g.: width, speed, etc.) for
+ the lanes described as elements
+
+### Property
+
