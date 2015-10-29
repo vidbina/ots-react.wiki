@@ -92,3 +92,5 @@ writing) facilitates the input of infrastructure through XML representation.
 
 </NETWORK>
 ```
+
+[digraph]: http://algs4.cs.princeton.edu/42digraph/
