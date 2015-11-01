@@ -3,6 +3,7 @@ DOT=dot
 RM=rm -f
 FORMAT=markdown+pipe_tables
 ARGS= -r ${FORMAT} 
+FILTERS=--filter=./pandoc-svg.py
 
 book:
 	$(PANDOC) `cat book.index` -o book.pdf ${ARGS} --toc
@@ -15,10 +16,10 @@ activities:
 	$(PANDOC) `cat activities.index` -o activities.pdf ${ARGS}
 
 %.pdf: %.md
-	$(PANDOC) $< -o $@ ${ARGS}
+	$(PANDOC) $< ${FILTERS} ${ARGS} -o $@
 
 %.html: %.md
-	$(PANDOC) $< -o $@ ${ARGS} --mathjax -s
+	$(PANDOC) $< ${FILTERS} ${ARGS} --mathjax -s -o $@
 
 %.svg: %.dot
 	$(DOT) -Tsvg $< -o $@

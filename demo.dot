@@ -1,4 +1,12 @@
 digraph sim_demo {
+  size="1.5,2";
+  // node [shape=point];
+  // 1 [xlabel="1"]
+  // 2 [xlabel="2"]
+  // 3 [xlabel="3"]
+  // 4 [xlabel="4"]
+  // 5 [xlabel="5"]
   1 -> 2 -> 3 -> 4
   2 -> 5 -> 4
+  6
 }
